@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Solicitud - SIKANUSGG</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .form-header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .form-content {
+            padding: 40px 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-group-inline {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .form-group-inline .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        .radio-group,
+        .checkbox-group {
+            margin-bottom: 25px;
+        }
+
+        .radio-group label,
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            font-weight: 400;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .radio-group input[type="radio"],
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .form-group > label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .radio-options,
+        .checkbox-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #c3e6cb;
+            text-align: center;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .error-message {
+            display: none;
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #f5c6cb;
+            text-align: center;
+        }
+
+        .error-message.show {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .required::after {
+            content: " *";
+            color: #ff6b6b;
+        }
+
+        @media (max-width: 600px) {
+            .form-content {
+                padding: 25px;
+            }
+
+            .form-header {
+                padding: 30px 25px;
+            }
+
+            .form-header h1 {
+                font-size: 22px;
+            }
+
+            .form-group-inline {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-header">
+            <h1>SIKANUSGG</h1>
+            <p>Formulario de Solicitud para el Clan</p>
+        </div>
+
+        <div class="form-content">
+            <div class="success-message" id="successMessage">
+                ¡Solicitud enviada exitosamente! Nos pondremos en contacto pronto.
+            </div>
+
+            <div class="error-message" id="errorMessage">
+                Error al enviar la solicitud. Por favor intenta de nuevo.
+            </div>
+
+            <form id="solicitudForm">
+                <!-- Nombre de Juego -->
+                <div class="form-group">
+                    <label for="nombreJuego" class="required">Nombre de Juego</label>
+                    <input type="text" id="nombreJuego" name="nombreJuego" required placeholder="Tu nombre en el juego">
+                </div>
+
+                <!-- ID Cuenta -->
+                <div class="form-group">
+                    <label for="idCuenta" class="required">ID de Cuenta</label>
+                    <input type="text" id="idCuenta" name="idCuenta" required placeholder="Tu ID único de cuenta">
+                </div>
+
+                <!-- Edad -->
+                <div class="form-group">
+                    <label for="edad" class="required">Edad</label>
+                    <input type="number" id="edad" name="edad" required min="13" max="100" placeholder="Tu edad">
+                </div>
+
+                <!-- Carros Clean -->
+                <div class="form-group">
+                    <label for="carrosClean" class="required">¿Cuántos carros tienes limpios?</label>
+                    <input type="number" id="carrosClean" name="carrosClean" required min="0" placeholder="Número de carros">
+                </div>
+
+                <!-- Tiempo Jugando -->
+                <div class="form-group">
+                    <label for="tiempoJugando" class="required">¿Cuánto tiempo llevas jugando?</label>
+                    <select id="tiempoJugando" name="tiempoJugando" required>
+                        <option value="">Selecciona una opción</option>
+                        <option value="Menos de 1 mes">Menos de 1 mes</option>
+                        <option value="1-3 meses">1-3 meses</option>
+                        <option value="3-6 meses">3-6 meses</option>
+                        <option value="6-12 meses">6-12 meses</option>
+                        <option value="Más de 1 año">Más de 1 año</option>
+                        <option value="Más de 2 años">Más de 2 años</option>
+                    </select>
+                </div>
+
+                <!-- Usa Game Guardian -->
+                <div class="radio-group">
+                    <label class="required">¿Usas Game Guardian?</label>
+                    <div class="radio-options">
+                        <label>
+                            <input type="radio" name="usaGameGuardian" value="true" required>
+                            Sí
+                        </label>
+                        <label>
+                            <input type="radio" name="usaGameGuardian" value="false" required>
+                            No
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Redes Sociales -->
+                <div class="form-group">
+                    <label for="redesSociales" class="required">Tus Redes Sociales</label>
+                    <input type="text" id="redesSociales" name="redesSociales" required placeholder="Usuario de Instagram, TikTok, YouTube, etc.">
+                </div>
+
+                <!-- Motivo Unión -->
+                <div class="form-group">
+                    <label for="motivoUnion" class="required">¿Por qué quieres unirte al clan?</label>
+                    <textarea id="motivoUnion" name="motivoUnion" required placeholder="Cuéntanos por qué te gustaría ser parte de SIKANUSGG..."></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="submit-btn" id="submitBtn">Enviar Solicitud</button>
+
+                <div class="loading" id="loadingMessage">
+                    <div class="spinner"></div>
+                    <p>Enviando solicitud...</p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Configuración de Supabase
+        const SUPABASE_URL = 'https://cazmakmritkxojvkgwli.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_QYeNI7-pbOHgv9TIgYf_aA_57SPm05Y';
+        const TABLE_NAME = 'solicitudes';
+
+        const form = document.getElementById('solicitudForm');
+        const successMessage = document.getElementById('successMessage');
+        const errorMessage = document.getElementById('errorMessage');
+        const loadingMessage = document.getElementById('loadingMessage');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Ocultar mensajes previos
+            successMessage.classList.remove('show');
+            errorMessage.classList.remove('show');
+
+            // Mostrar cargando
+            loadingMessage.style.display = 'block';
+            submitBtn.disabled = true;
+
+            try {
+                // Obtener valores del formulario
+                const nombreJuego = document.getElementById('nombreJuego').value;
+                const idCuenta = document.getElementById('idCuenta').value;
+                const edad = document.getElementById('edad').value;
+                const carrosClean = document.getElementById('carrosClean').value;
+                const tiempoJugando = document.getElementById('tiempoJugando').value;
+                const usaGameGuardian = document.querySelector('input[name="usaGameGuardian"]:checked').value === 'true';
+                const redesSociales = document.getElementById('redesSociales').value;
+                const motivoUnion = document.getElementById('motivoUnion').value;
+
+                // Preparar datos para enviar
+                const payload = {
+                    nombre_juego: nombreJuego,
+                    id_cuenta: idCuenta,
+                    edad: parseInt(edad),
+                    carros_clean: parseInt(carrosClean),
+                    tiempo_jugando: tiempoJugando,
+                    usa_game_guardian: usaGameGuardian,
+                    redes_sociales: redesSociales,
+                    motivo_union: motivoUnion
+                };
+
+                // Enviar a Supabase
+                const response = await fetch(
+                    `${SUPABASE_URL}/rest/v1/${TABLE_NAME}`,
+                    {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'apikey': SUPABASE_KEY,
+                            'Authorization': `Bearer ${SUPABASE_KEY}`
+                        },
+                        body: JSON.stringify(payload)
+                    }
+                );
+
+                loadingMessage.style.display = 'none';
+
+                if (response.ok) {
+                    // Éxito
+                    successMessage.classList.add('show');
+                    form.reset();
+                    submitBtn.disabled = false;
+
+                    // Limpiar mensaje después de 5 segundos
+                    setTimeout(() => {
+                        successMessage.classList.remove('show');
+                    }, 5000);
+                } else {
+                    throw new Error('Error en la respuesta del servidor');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                loadingMessage.style.display = 'none';
+                errorMessage.classList.add('show');
+                submitBtn.disabled = false;
+
+                // Limpiar mensaje después de 5 segundos
+                setTimeout(() => {
+                    errorMessage.classList.remove('show');
+                }, 5000);
+            }
+        });
+
+        // Validación en tiempo real
+        document.getElementById('edad').addEventListener('change', function() {
+            if (this.value < 13) {
+                this.value = 13;
+            }
+            if (this.value > 100) {
+                this.value = 100;
+            }
+        });
+
+        // Prevenir comportamientos no deseados
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('keydown', e => {
+            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && e.key === 'I')) {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
