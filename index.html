@@ -1,456 +1,477 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulario de Solicitud - SIKANUSGG</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>El Sabor Latino — Restaurante en Winchester, VA</title>
+<meta name="description" content="Comida latina casera en Winchester, Virginia. Sopa de gallina, sopa de marisco, pollo con tajadas y más. 101 Weems Ln.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --crema:#FFF6E9;
+  --crema-2:#F6E8CF;
+  --papel:#FFFDF7;
+  --tinta:#16323A;
+  --tinta-2:#2A4A54;
+  --mar:#0E7C86;
+  --rojo:#E03127;
+  --rojo-osc:#A81E16;
+  --azul:#1B63C4;
+  --palma:#3FA34D;
+  --sol:#F5B32C;
+  --linea:#E0CDAB;
+  --gris:#6E7E82;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--crema);color:var(--tinta);
+  font-family:'Barlow',system-ui,sans-serif;font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
+/* ---------- cinta de ejemplo ---------- */
+.demo{
+  background:#2A2A2A;color:#FFD866;text-align:center;
+  font-size:12.5px;font-weight:600;padding:8px 14px;line-height:1.45;
+}
 
-        .container {
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
-            max-width: 600px;
-            width: 100%;
-            overflow: hidden;
-        }
+/* ---------- listón de colores ---------- */
+.liston{
+  height:8px;
+  background:linear-gradient(90deg,
+    var(--rojo) 0 25%, var(--sol) 25% 50%, var(--palma) 50% 75%, var(--azul) 75% 100%);
+}
 
-        .form-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 40px 30px;
-            text-align: center;
-        }
+/* ---------- HERO ---------- */
+.hero{
+  background:
+    radial-gradient(900px 380px at 50% -10%, var(--mar) 0%, transparent 68%),
+    var(--tinta);
+  color:var(--crema);text-align:center;
+  padding:38px 20px 34px;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 12% 82%, #ffffff0e 0 42px, transparent 43px),
+    radial-gradient(circle at 88% 22%, #ffffff0c 0 60px, transparent 61px);
+  pointer-events:none;
+}
+.hero-in{position:relative}
+.logo-slot img{max-width:290px;max-height:135px;width:auto;margin:0 auto 10px}
+.eyebrow{
+  font-weight:700;font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--sol);
+}
+.hero h1{
+  font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;
+  font-size:clamp(34px,10vw,58px);line-height:1.04;margin:6px 0 4px;
+  color:#4FA9E8;text-shadow:2px 3px 0 #08243F;
+}
+.hero h1 .r{color:var(--rojo);text-shadow:2px 3px 0 #58100B}
+.tagline{font-size:16px;color:#C4DBE0;max-width:440px;margin:10px auto 0;line-height:1.5}
+.estrellas{
+  display:inline-flex;align-items:center;gap:8px;margin-top:16px;
+  background:#ffffff14;border:1px solid #ffffff26;border-radius:30px;
+  padding:6px 16px;font-size:13.5px;color:#DCEBEE;
+}
+.estrellas b{color:var(--sol);font-family:'DM Mono',monospace;font-size:15px}
 
-        .form-header h1 {
-            font-size: 28px;
-            margin-bottom: 10px;
-        }
+.acciones{display:flex;gap:11px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-weight:700;font-size:14.5px;letter-spacing:.03em;
+  padding:14px 26px;border-radius:40px;text-decoration:none;
+  border:2px solid transparent;transition:.16s;cursor:pointer;
+}
+.btn-rojo{background:var(--rojo);color:#fff}
+.btn-rojo:hover{background:var(--rojo-osc)}
+.btn-claro{background:transparent;color:var(--crema);border-color:#ffffff4d}
+.btn-claro:hover{background:#ffffff1a;border-color:var(--crema)}
+.btn:active{transform:scale(.97)}
 
-        .form-header p {
-            opacity: 0.9;
-            font-size: 14px;
-        }
+/* ---------- barra de info ---------- */
+.franja{
+  background:var(--palma);color:#062A0D;text-align:center;
+  font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;
+  padding:10px 16px;
+}
 
-        .form-content {
-            padding: 40px 30px;
-        }
+/* ---------- secciones ---------- */
+section{padding:52px 0}
+.tit{text-align:center;margin-bottom:34px}
+.tit .kicker{
+  font-weight:700;font-size:11px;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--rojo);
+}
+.tit h2{
+  font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;
+  font-size:clamp(27px,6.5vw,38px);line-height:1.1;margin:5px 0 0;color:var(--tinta);
+}
+.tit p{color:var(--gris);max-width:480px;margin:11px auto 0;font-size:15px}
+.adorno{
+  width:74px;height:4px;border-radius:3px;margin:14px auto 0;
+  background:linear-gradient(90deg,var(--rojo),var(--sol),var(--palma));
+}
 
-        .form-group {
-            margin-bottom: 25px;
-        }
+/* ---------- MENÚ ---------- */
+.grupo{margin-bottom:38px}
+.grupo-tit{
+  font-family:'Baloo 2',system-ui,sans-serif;font-weight:700;font-size:22px;
+  color:var(--mar);display:flex;align-items:center;gap:12px;margin-bottom:4px;
+}
+.grupo-tit::after{content:'';flex:1;height:2px;background:var(--linea)}
+.grupo-sub{font-size:13.5px;color:var(--gris);margin-bottom:16px;font-style:italic}
 
-        label {
-            display: block;
-            margin-bottom: 8px;
-            color: #333;
-            font-weight: 600;
-            font-size: 14px;
-        }
+.plato{
+  display:flex;gap:16px;align-items:flex-start;
+  padding:15px 0;border-bottom:1px dotted var(--linea);
+}
+.plato:last-child{border-bottom:0}
+.foto{
+  width:96px;height:96px;border-radius:8px;flex-shrink:0;overflow:hidden;
+  background:var(--crema-2);border:1px solid var(--linea);
+  display:flex;align-items:center;justify-content:center;
+}
+.foto img{width:100%;height:100%;object-fit:cover}
+.foto .ph{font-size:32px;opacity:.4}
+.plato-info{flex:1;min-width:0}
+.plato-linea{display:flex;align-items:baseline;gap:8px}
+.plato-nombre{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:18px;line-height:1.2}
+.puntitos{flex:1;border-bottom:2px dotted var(--linea);min-width:16px;transform:translateY(-4px)}
+.plato-precio{
+  font-family:'DM Mono',monospace;font-weight:500;font-size:16px;
+  color:var(--rojo);white-space:nowrap;
+}
+.plato-desc{font-size:14px;color:var(--gris);line-height:1.45;margin-top:4px}
+.plato-en{font-size:12.5px;color:#94A4A8;font-style:italic}
 
-        input[type="text"],
-        input[type="email"],
-        input[type="number"],
-        select,
-        textarea {
-            width: 100%;
-            padding: 12px 15px;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            font-size: 14px;
-            transition: all 0.3s;
-            font-family: inherit;
-        }
+.nota-menu{
+  background:#FFF3D9;border-left:5px solid var(--sol);
+  padding:14px 16px;border-radius:0 6px 6px 0;font-size:14px;line-height:1.55;margin-top:26px;
+}
 
-        input[type="text"]:focus,
-        input[type="email"]:focus,
-        input[type="number"]:focus,
-        select:focus,
-        textarea:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-        }
+/* ---------- fondo alterno ---------- */
+.alt{background:var(--papel);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
 
-        textarea {
-            resize: vertical;
-            min-height: 80px;
-        }
+/* ---------- SOBRE ---------- */
+.sobre-txt{max-width:620px;margin:0 auto;text-align:center;font-size:16.5px;line-height:1.75;color:var(--tinta-2)}
+.tarjetas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+@media(max-width:620px){.tarjetas{grid-template-columns:1fr}}
+.tarj{
+  background:var(--crema);border:1px solid var(--linea);border-radius:10px;
+  padding:22px 18px;text-align:center;
+}
+.tarj .ic{font-size:30px;margin-bottom:8px}
+.tarj b{display:block;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:17px;margin-bottom:4px}
+.tarj span{font-size:13.5px;color:var(--gris);line-height:1.5;display:block}
 
-        .form-group-inline {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 25px;
-        }
+/* ---------- GALERÍA ---------- */
+.galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:700px){.galeria{grid-template-columns:repeat(2,1fr)}}
+.gal-item{
+  aspect-ratio:1;border-radius:10px;overflow:hidden;
+  background:var(--crema-2);border:1px solid var(--linea);
+  display:flex;align-items:center;justify-content:center;position:relative;
+}
+.gal-item img{width:100%;height:100%;object-fit:cover}
+.gal-item .ph{font-size:34px;opacity:.35}
 
-        .form-group-inline .form-group {
-            flex: 1;
-            margin-bottom: 0;
-        }
+/* ---------- VISÍTANOS ---------- */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+@media(max-width:720px){.info-grid{grid-template-columns:1fr}}
+.dato{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--linea)}
+.dato:last-child{border-bottom:0}
+.dato .ic{font-size:22px;flex-shrink:0;width:26px;text-align:center}
+.dato b{display:block;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:15.5px;margin-bottom:2px}
+.dato span,.dato a{font-size:14.5px;color:var(--gris);line-height:1.5}
+.dato a{color:var(--mar);text-decoration:none;font-weight:600}
+.dato a:hover{text-decoration:underline}
+.horario{width:100%;border-collapse:collapse;font-size:14.5px}
+.horario td{padding:7px 0;border-bottom:1px dotted var(--linea)}
+.horario td:last-child{text-align:right;font-family:'DM Mono',monospace;font-size:13.5px;color:var(--gris)}
+.mapa{
+  border-radius:12px;overflow:hidden;border:2px solid var(--linea);
+  height:290px;background:var(--crema-2);
+}
+.mapa iframe{width:100%;height:100%;border:0;display:block}
 
-        .radio-group,
-        .checkbox-group {
-            margin-bottom: 25px;
-        }
+/* ---------- CTA ---------- */
+.cta{
+  background:
+    radial-gradient(700px 300px at 50% 120%, var(--mar) 0%, transparent 70%),
+    var(--tinta);
+  color:var(--crema);text-align:center;padding:52px 20px;
+}
+.cta h2{
+  font-family:'Baloo 2',sans-serif;font-weight:800;
+  font-size:clamp(26px,6.5vw,36px);margin:0 0 10px;color:var(--crema);
+}
+.cta p{color:#B9D2D8;max-width:420px;margin:0 auto 24px;font-size:15.5px}
 
-        .radio-group label,
-        .checkbox-group label {
-            display: flex;
-            align-items: center;
-            font-weight: 400;
-            margin-bottom: 12px;
-            cursor: pointer;
-        }
+footer{background:#0D2027;color:#7D949A;text-align:center;padding:26px 20px;font-size:13px;line-height:1.7}
+footer a{color:#A9C4CA;text-decoration:none}
+footer a:hover{text-decoration:underline}
 
-        .radio-group input[type="radio"],
-        .checkbox-group input[type="checkbox"] {
-            width: 20px;
-            height: 20px;
-            margin-right: 10px;
-            cursor: pointer;
-            accent-color: #667eea;
-        }
-
-        .form-group > label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 15px;
-        }
-
-        .radio-options,
-        .checkbox-options {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-top: 10px;
-        }
-
-        .submit-btn {
-            width: 100%;
-            padding: 14px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .submit-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
-        }
-
-        .submit-btn:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .success-message {
-            display: none;
-            background: #d4edda;
-            color: #155724;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            border: 1px solid #c3e6cb;
-            text-align: center;
-        }
-
-        .success-message.show {
-            display: block;
-            animation: slideIn 0.3s ease-out;
-        }
-
-        .error-message {
-            display: none;
-            background: #f8d7da;
-            color: #721c24;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            border: 1px solid #f5c6cb;
-            text-align: center;
-        }
-
-        .error-message.show {
-            display: block;
-            animation: slideIn 0.3s ease-out;
-        }
-
-        .loading {
-            display: none;
-            text-align: center;
-            padding: 20px;
-        }
-
-        .spinner {
-            border: 3px solid #f3f3f3;
-            border-top: 3px solid #667eea;
-            border-radius: 50%;
-            width: 20px;
-            height: 20px;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 10px;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .required::after {
-            content: " *";
-            color: #ff6b6b;
-        }
-
-        @media (max-width: 600px) {
-            .form-content {
-                padding: 25px;
-            }
-
-            .form-header {
-                padding: 30px 25px;
-            }
-
-            .form-header h1 {
-                font-size: 22px;
-            }
-
-            .form-group-inline {
-                flex-direction: column;
-                gap: 0;
-            }
-        }
-    </style>
+/* botón flotante de llamar (celular) */
+.flotante{
+  position:fixed;bottom:18px;right:18px;z-index:50;
+  background:var(--rojo);color:#fff;width:58px;height:58px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:25px;
+  box-shadow:0 8px 22px -6px #00000070;text-decoration:none;transition:.16s;
+}
+.flotante:hover{background:var(--rojo-osc);transform:scale(1.06)}
+@media(min-width:760px){.flotante{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
 </head>
 <body>
-    <div class="container">
-        <div class="form-header">
-            <h1>SIKANUSGG</h1>
-            <p>Formulario de Solicitud para el Clan</p>
-        </div>
 
-        <div class="form-content">
-            <div class="success-message" id="successMessage">
-                ¡Solicitud enviada exitosamente! Nos pondremos en contacto pronto.
-            </div>
+<div class="demo">Página de ejemplo · Las fotos, precios y horarios son de muestra y falta confirmarlos</div>
+<div class="liston"></div>
 
-            <div class="error-message" id="errorMessage">
-                Error al enviar la solicitud. Por favor intenta de nuevo.
-            </div>
+<!-- ===================== HERO ===================== -->
+<div class="hero">
+  <div class="hero-in">
+    <div class="logo-slot">
+      <img src="logo.png" alt="El Sabor Latino Restaurant"
+           onerror="this.style.display='none';document.getElementById('logoTexto').style.display='block'">
+      <div id="logoTexto" style="display:none">
+        <div class="eyebrow">🌴 Restaurant 🌴</div>
+        <h1>El Sabor <span class="r">Latino</span></h1>
+      </div>
+    </div>
+    <p class="tagline">Comida latina casera en el corazón de Winchester. Sopas, mariscos y platillos hechos como en casa.</p>
+    <div class="estrellas">⭐ <b>4.4</b> <span>· 73 opiniones en Google</span></div>
+    <div class="acciones">
+      <a class="btn btn-rojo" href="tel:+15404508459">📞 Llamar y ordenar</a>
+      <a class="btn btn-claro" href="https://maps.google.com/?q=101+Weems+Ln,+Winchester,+VA+22601" target="_blank" rel="noopener">📍 Cómo llegar</a>
+    </div>
+  </div>
+</div>
+<div class="franja">Comer aquí · Para llevar · Entrega a domicilio</div>
 
-            <form id="solicitudForm">
-                <!-- Nombre de Juego -->
-                <div class="form-group">
-                    <label for="nombreJuego" class="required">Nombre de Juego</label>
-                    <input type="text" id="nombreJuego" name="nombreJuego" required placeholder="Tu nombre en el juego">
-                </div>
-
-                <!-- ID Cuenta -->
-                <div class="form-group">
-                    <label for="idCuenta" class="required">ID de Cuenta</label>
-                    <input type="text" id="idCuenta" name="idCuenta" required placeholder="Tu ID único de cuenta">
-                </div>
-
-                <!-- Edad -->
-                <div class="form-group">
-                    <label for="edad" class="required">Edad</label>
-                    <input type="number" id="edad" name="edad" required min="13" max="100" placeholder="Tu edad">
-                </div>
-
-                <!-- Carros Clean -->
-                <div class="form-group">
-                    <label for="carrosClean" class="required">¿Cuántos carros tienes limpios?</label>
-                    <input type="number" id="carrosClean" name="carrosClean" required min="0" placeholder="Número de carros">
-                </div>
-
-                <!-- Tiempo Jugando -->
-                <div class="form-group">
-                    <label for="tiempoJugando" class="required">¿Cuánto tiempo llevas jugando?</label>
-                    <select id="tiempoJugando" name="tiempoJugando" required>
-                        <option value="">Selecciona una opción</option>
-                        <option value="Menos de 1 mes">Menos de 1 mes</option>
-                        <option value="1-3 meses">1-3 meses</option>
-                        <option value="3-6 meses">3-6 meses</option>
-                        <option value="6-12 meses">6-12 meses</option>
-                        <option value="Más de 1 año">Más de 1 año</option>
-                        <option value="Más de 2 años">Más de 2 años</option>
-                    </select>
-                </div>
-
-                <!-- Usa Game Guardian -->
-                <div class="radio-group">
-                    <label class="required">¿Usas Game Guardian?</label>
-                    <div class="radio-options">
-                        <label>
-                            <input type="radio" name="usaGameGuardian" value="true" required>
-                            Sí
-                        </label>
-                        <label>
-                            <input type="radio" name="usaGameGuardian" value="false" required>
-                            No
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Redes Sociales -->
-                <div class="form-group">
-                    <label for="redesSociales" class="required">Tus Redes Sociales</label>
-                    <input type="text" id="redesSociales" name="redesSociales" required placeholder="Usuario de Instagram, TikTok, YouTube, etc.">
-                </div>
-
-                <!-- Motivo Unión -->
-                <div class="form-group">
-                    <label for="motivoUnion" class="required">¿Por qué quieres unirte al clan?</label>
-                    <textarea id="motivoUnion" name="motivoUnion" required placeholder="Cuéntanos por qué te gustaría ser parte de SIKANUSGG..."></textarea>
-                </div>
-
-                <!-- Submit Button -->
-                <button type="submit" class="submit-btn" id="submitBtn">Enviar Solicitud</button>
-
-                <div class="loading" id="loadingMessage">
-                    <div class="spinner"></div>
-                    <p>Enviando solicitud...</p>
-                </div>
-            </form>
-        </div>
+<!-- ===================== MENÚ ===================== -->
+<section>
+  <div class="wrap">
+    <div class="tit">
+      <div class="kicker">Nuestra cocina</div>
+      <h2>El menú</h2>
+      <div class="adorno"></div>
+      <p>Todo hecho al momento, con el sazón de siempre.</p>
     </div>
 
-    <script>
-        // Configuración de Supabase
-        const SUPABASE_URL = 'https://cazmakmritkxojvkgwli.supabase.co';
-        const SUPABASE_KEY = 'sb_publishable_QYeNI7-pbOHgv9TIgYf_aA_57SPm05Y';
-        const TABLE_NAME = 'solicitudes';
+    <div class="grupo">
+      <div class="grupo-tit">Sopas</div>
+      <div class="grupo-sub">Servidas bien calientes, con arroz y tortillas</div>
 
-        const form = document.getElementById('solicitudForm');
-        const successMessage = document.getElementById('successMessage');
-        const errorMessage = document.getElementById('errorMessage');
-        const loadingMessage = document.getElementById('loadingMessage');
-        const submitBtn = document.getElementById('submitBtn');
+      <div class="plato">
+        <div class="foto"><img src="fotos/sopa-gallina.jpg" alt="Sopa de Gallina" onerror="this.parentNode.innerHTML='&lt;span class=ph&gt;🍲&lt;/span&gt;'"></div>
+        <div class="plato-info">
+          <div class="plato-linea">
+            <span class="plato-nombre">Sopa de Gallina</span>
+            <span class="puntitos"></span>
+            <span class="plato-precio">$14.99</span>
+          </div>
+          <div class="plato-desc">Caldo de gallina con elote, güisquil y verduras frescas.
+            <span class="plato-en">Chicken Soup</span></div>
+        </div>
+      </div>
 
-        form.addEventListener('submit', async function(e) {
-            e.preventDefault();
+      <div class="plato">
+        <div class="foto"><img src="fotos/sopa-marisco.jpg" alt="Sopa de Marisco" onerror="this.parentNode.innerHTML='&lt;span class=ph&gt;🦐&lt;/span&gt;'"></div>
+        <div class="plato-info">
+          <div class="plato-linea">
+            <span class="plato-nombre">Sopa de Marisco</span>
+            <span class="puntitos"></span>
+            <span class="plato-precio">$19.99</span>
+          </div>
+          <div class="plato-desc">Camarón y pescado en caldo de coco, cremosa y con cuerpo.
+            <span class="plato-en">Seafood Soup</span></div>
+        </div>
+      </div>
+    </div>
 
-            // Ocultar mensajes previos
-            successMessage.classList.remove('show');
-            errorMessage.classList.remove('show');
+    <div class="grupo">
+      <div class="grupo-tit">Platillos</div>
+      <div class="grupo-sub">Con arroz, frijoles y ensalada</div>
 
-            // Mostrar cargando
-            loadingMessage.style.display = 'block';
-            submitBtn.disabled = true;
+      <div class="plato">
+        <div class="foto"><img src="fotos/fajitas.jpg" alt="Chicken Fajitas" onerror="this.parentNode.innerHTML='&lt;span class=ph&gt;🌶️&lt;/span&gt;'"></div>
+        <div class="plato-info">
+          <div class="plato-linea">
+            <span class="plato-nombre">Chicken Fajitas</span>
+            <span class="puntitos"></span>
+            <span class="plato-precio">$15.99</span>
+          </div>
+          <div class="plato-desc">Pollo a la plancha con chile dulce, pico de gallo, frijoles y arroz.</div>
+        </div>
+      </div>
 
-            try {
-                // Obtener valores del formulario
-                const nombreJuego = document.getElementById('nombreJuego').value;
-                const idCuenta = document.getElementById('idCuenta').value;
-                const edad = document.getElementById('edad').value;
-                const carrosClean = document.getElementById('carrosClean').value;
-                const tiempoJugando = document.getElementById('tiempoJugando').value;
-                const usaGameGuardian = document.querySelector('input[name="usaGameGuardian"]:checked').value === 'true';
-                const redesSociales = document.getElementById('redesSociales').value;
-                const motivoUnion = document.getElementById('motivoUnion').value;
+      <div class="plato">
+        <div class="foto"><img src="fotos/pollo-tajadas.jpg" alt="Pollo con Tajadas" onerror="this.parentNode.innerHTML='&lt;span class=ph&gt;🍗&lt;/span&gt;'"></div>
+        <div class="plato-info">
+          <div class="plato-linea">
+            <span class="plato-nombre">Pollo con Tajadas</span>
+            <span class="puntitos"></span>
+            <span class="plato-precio">$14.99</span>
+          </div>
+          <div class="plato-desc">Pollo crujiente sobre tajadas de plátano verde, con curtido y salsa.
+            <span class="plato-en">Chicken w/ Fried Plantains</span></div>
+        </div>
+      </div>
+    </div>
 
-                // Preparar datos para enviar
-                const payload = {
-                    nombre_juego: nombreJuego,
-                    id_cuenta: idCuenta,
-                    edad: parseInt(edad),
-                    carros_clean: parseInt(carrosClean),
-                    tiempo_jugando: tiempoJugando,
-                    usa_game_guardian: usaGameGuardian,
-                    redes_sociales: redesSociales,
-                    motivo_union: motivoUnion
-                };
+    <div class="grupo">
+      <div class="grupo-tit">Bebidas</div>
+      <div class="plato">
+        <div class="plato-info">
+          <div class="plato-linea"><span class="plato-nombre">Horchata</span><span class="puntitos"></span><span class="plato-precio">$3.99</span></div>
+          <div class="plato-desc">Grande y bien fría.</div>
+        </div>
+      </div>
+      <div class="plato">
+        <div class="plato-info">
+          <div class="plato-linea"><span class="plato-nombre">Jugo natural</span><span class="puntitos"></span><span class="plato-precio">$3.99</span></div>
+          <div class="plato-desc">Sabores del día.</div>
+        </div>
+      </div>
+      <div class="plato">
+        <div class="plato-info">
+          <div class="plato-linea"><span class="plato-nombre">Café</span><span class="puntitos"></span><span class="plato-precio">$2.50</span></div>
+          <div class="plato-desc">Recién hecho.</div>
+        </div>
+      </div>
+      <div class="plato">
+        <div class="plato-info">
+          <div class="plato-linea"><span class="plato-nombre">Refresco</span><span class="puntitos"></span><span class="plato-precio">$2.25</span></div>
+          <div class="plato-desc">Lata.</div>
+        </div>
+      </div>
+    </div>
 
-                // Enviar a Supabase
-                const response = await fetch(
-                    `${SUPABASE_URL}/rest/v1/${TABLE_NAME}`,
-                    {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'apikey': SUPABASE_KEY,
-                            'Authorization': `Bearer ${SUPABASE_KEY}`
-                        },
-                        body: JSON.stringify(payload)
-                    }
-                );
+    <div class="grupo">
+      <div class="grupo-tit">Postres</div>
+      <div class="plato">
+        <div class="plato-info">
+          <div class="plato-linea"><span class="plato-nombre">Tres leches</span><span class="puntitos"></span><span class="plato-precio">$5.50</span></div>
+          <div class="plato-desc">Rebanada generosa, hecha en casa.</div>
+        </div>
+      </div>
+      <div class="plato">
+        <div class="plato-info">
+          <div class="plato-linea"><span class="plato-nombre">Flan</span><span class="puntitos"></span><span class="plato-precio">$4.50</span></div>
+          <div class="plato-desc">Cremoso, con caramelo.</div>
+        </div>
+      </div>
+    </div>
 
-                loadingMessage.style.display = 'none';
+    <div class="nota-menu">
+      <b>¿Buscas algo que no está aquí?</b> Llámanos al <a href="tel:+15404508459" style="color:var(--rojo);font-weight:700">(540) 450-8459</a> y con gusto te decimos qué tenemos hoy.
+    </div>
+  </div>
+</section>
 
-                if (response.ok) {
-                    // Éxito
-                    successMessage.classList.add('show');
-                    form.reset();
-                    submitBtn.disabled = false;
+<!-- ===================== SOBRE ===================== -->
+<section class="alt">
+  <div class="wrap">
+    <div class="tit">
+      <div class="kicker">Quiénes somos</div>
+      <h2>Sabor de casa, aquí en Winchester</h2>
+      <div class="adorno"></div>
+    </div>
+    <p class="sobre-txt">
+      En El Sabor Latino cocinamos como se cocina en casa: sin prisas, con ingredientes frescos
+      y recetas que llevan años en la familia. Ya sea que vengas por una sopa caliente en un día frío
+      o por un plato para llevar después del trabajo, aquí siempre encuentras un plato servido con gusto.
+    </p>
+    <div class="tarjetas">
+      <div class="tarj"><div class="ic">🍲</div><b>Recetas de familia</b><span>Cocinamos todo al momento, como debe ser.</span></div>
+      <div class="tarj"><div class="ic">🛵</div><b>Para llevar y entrega</b><span>Llama y te lo tenemos listo o te lo mandamos.</span></div>
+      <div class="tarj"><div class="ic">👨‍👩‍👧</div><b>Para toda la familia</b><span>Porciones generosas y precios justos.</span></div>
+    </div>
+  </div>
+</section>
 
-                    // Limpiar mensaje después de 5 segundos
-                    setTimeout(() => {
-                        successMessage.classList.remove('show');
-                    }, 5000);
-                } else {
-                    throw new Error('Error en la respuesta del servidor');
-                }
-            } catch (error) {
-                console.error('Error:', error);
-                loadingMessage.style.display = 'none';
-                errorMessage.classList.add('show');
-                submitBtn.disabled = false;
+<!-- ===================== GALERÍA ===================== -->
+<section>
+  <div class="wrap">
+    <div class="tit">
+      <div class="kicker">De nuestra cocina</div>
+      <h2>Así se ve</h2>
+      <div class="adorno"></div>
+    </div>
+    <div class="galeria">
+      <div class="gal-item"><img src="fotos/g1.jpg" alt="Platillo" onerror="this.parentNode.innerHTML='&lt;span class=ph&gt;📸&lt;/span&gt;'"></div>
+      <div class="gal-item"><img src="fotos/g2.jpg" alt="Platillo" onerror="this.parentNode.innerHTML='&lt;span class=ph&gt;📸&lt;/span&gt;'"></div>
+      <div class="gal-item"><img src="fotos/g3.jpg" alt="Platillo" onerror="this.parentNode.innerHTML='&lt;span class=ph&gt;📸&lt;/span&gt;'"></div>
+      <div class="gal-item"><img src="fotos/g4.jpg" alt="Platillo" onerror="this.parentNode.innerHTML='&lt;span class=ph&gt;📸&lt;/span&gt;'"></div>
+    </div>
+  </div>
+</section>
 
-                // Limpiar mensaje después de 5 segundos
-                setTimeout(() => {
-                    errorMessage.classList.remove('show');
-                }, 5000);
-            }
-        });
+<!-- ===================== VISÍTANOS ===================== -->
+<section class="alt">
+  <div class="wrap">
+    <div class="tit">
+      <div class="kicker">Visítanos</div>
+      <h2>Dónde encontrarnos</h2>
+      <div class="adorno"></div>
+    </div>
+    <div class="info-grid">
+      <div>
+        <div class="dato">
+          <span class="ic">📍</span>
+          <div><b>Dirección</b><span>101 Weems Ln, Winchester, VA 22601<br>Pineville Plaza Shopping Center</span></div>
+        </div>
+        <div class="dato">
+          <span class="ic">📞</span>
+          <div><b>Teléfono</b><a href="tel:+15404508459">(540) 450-8459</a></div>
+        </div>
+        <div class="dato">
+          <span class="ic">📘</span>
+          <div><b>Facebook</b><a href="https://www.facebook.com/profile.php?id=100093358450270" target="_blank" rel="noopener">Síguenos en Facebook</a></div>
+        </div>
+        <div class="dato">
+          <span class="ic">🕒</span>
+          <div style="flex:1">
+            <b>Horario</b>
+            <table class="horario">
+              <tr><td>Lunes a Jueves</td><td>10:00 a.m. – 9:00 p.m.</td></tr>
+              <tr><td>Viernes y Sábado</td><td>10:00 a.m. – 10:00 p.m.</td></tr>
+              <tr><td>Domingo</td><td>10:00 a.m. – 8:00 p.m.</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="mapa">
+        <iframe
+          src="https://maps.google.com/maps?q=101%20Weems%20Ln,%20Winchester,%20VA%2022601&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          loading="lazy" title="Ubicación de El Sabor Latino" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
 
-        // Validación en tiempo real
-        document.getElementById('edad').addEventListener('change', function() {
-            if (this.value < 13) {
-                this.value = 13;
-            }
-            if (this.value > 100) {
-                this.value = 100;
-            }
-        });
+<!-- ===================== CTA ===================== -->
+<div class="cta">
+  <h2>¿Con hambre?</h2>
+  <p>Llámanos y te lo tenemos listo para cuando llegues.</p>
+  <a class="btn btn-rojo" href="tel:+15404508459">📞 (540) 450-8459</a>
+</div>
 
-        // Prevenir comportamientos no deseados
-        document.addEventListener('contextmenu', e => e.preventDefault());
-        document.addEventListener('keydown', e => {
-            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && e.key === 'I')) {
-                e.preventDefault();
-            }
-        });
-    </script>
+<footer>
+  El Sabor Latino Restaurant · 101 Weems Ln, Winchester, VA 22601<br>
+  <a href="tel:+15404508459">(540) 450-8459</a> ·
+  <a href="https://www.facebook.com/profile.php?id=100093358450270" target="_blank" rel="noopener">Facebook</a>
+</footer>
+
+<a class="flotante" href="tel:+15404508459" aria-label="Llamar al restaurante">📞</a>
+
 </body>
 </html>
